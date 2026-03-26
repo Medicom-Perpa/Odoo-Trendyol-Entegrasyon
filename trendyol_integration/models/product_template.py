@@ -8,7 +8,12 @@ class ProductTemplate(models.Model):
 
     trendyol_product_code = fields.Char(string="Trendyol Urun Kodu", copy=False)
     trendyol_last_sync = fields.Datetime(string="Son Trendyol Senkronizasyonu", copy=False)
-    trendyol_barcode = fields.Char(string="Trendyol Barkod")
+    trendyol_barcode = fields.Char(
+        string="Trendyol Barkod",
+        related="product_variant_id.trendyol_barcode",
+        readonly=False,
+        store=False,
+    )
 
     def _get_syncable_variants(self):
         return self.env["product.product"].search(
@@ -57,9 +62,7 @@ class ProductTemplate(models.Model):
 class ProductProduct(models.Model):
     _inherit = "product.product"
 
-    trendyol_barcode = fields.Char(
-        string="Trendyol Barkod", related="product_tmpl_id.trendyol_barcode", readonly=False, store=True
-    )
+    trendyol_barcode = fields.Char(string="Trendyol Barkod")
 
     def action_sync_to_trendyol(self):
         products = self.filtered(lambda p: p.active and p.sale_ok and (p.barcode or p.trendyol_barcode))
