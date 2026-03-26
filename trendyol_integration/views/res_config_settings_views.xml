@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_trendyol_integration" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.trendyol.integration</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='companies']" position="after">
+                <block title="Trendyol Integration" id="trendyol_integration_settings_block">
+                    <setting id="trendyol_api_key_setting" string="API Key">
+                        <field name="trendyol_api_key" placeholder="Trendyol API Key"/>
+                    </setting>
+                    <setting id="trendyol_api_secret_setting" string="API Secret">
+                        <field name="trendyol_api_secret" password="True" placeholder="Trendyol API Secret"/>
+                    </setting>
+                    <setting id="trendyol_supplier_id_setting" string="Supplier ID">
+                        <field name="trendyol_supplier_id" placeholder="Supplier ID"/>
+                    </setting>
+                    <setting id="trendyol_base_url_setting" string="Base URL">
+                        <field name="trendyol_base_url"/>
+                    </setting>
+                    <setting id="trendyol_order_base_url_setting" string="Order Base URL">
+                        <field name="trendyol_order_base_url"/>
+                    </setting>
+                    <setting id="trendyol_order_lookback_setting" string="Order Pull Lookback (Hours)">
+                        <field name="trendyol_order_lookback_hours"/>
+                    </setting>
+                    <setting id="trendyol_connection_test_setting" string="Connection Test" help="Validate Trendyol API credentials and access.">
+                        <button name="action_trendyol_test_connection" type="object" string="Test Connection" class="btn btn-secondary"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
