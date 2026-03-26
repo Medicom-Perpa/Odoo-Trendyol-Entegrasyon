@@ -4,18 +4,25 @@ from .base_service import TrendyolBaseService
 class TrendyolStockService(TrendyolBaseService):
     def _products_with_barcode(self):
         return self.env["product.product"].search([
-            ("barcode", "!=", False),
-            ("default_code", "!=", False),
             ("active", "=", True),
+            "|",
+            ("barcode", "!=", False),
+            ("trendyol_barcode", "!=", False),
+            "|",
+            ("default_code", "!=", False),
+            ("trendyol_sku", "!=", False),
         ])
 
     def _build_price_inventory_item(self, product):
-        price = product.lst_price or product.list_price or 0.0
+        barcode = product.trendyol_barcode or product.barcode
+        sale_price = product.trendyol_sale_price or product.lst_price or product.list_price or 0.0
+        list_price = product.trendyol_list_price or sale_price
+        quantity = product.trendyol_manual_quantity if product.trendyol_use_manual_quantity else product.qty_available
         return {
-            "barcode": product.barcode,
-            "quantity": max(0, int(product.qty_available)),
-            "salePrice": float(price),
-            "listPrice": float(price),
+            "barcode": barcode,
+            "quantity": max(0, int(quantity)),
+            "salePrice": float(sale_price),
+            "listPrice": float(list_price),
         }
 
     def sync_stocks_to_trendyol(self, products=None):
@@ -54,7 +61,9 @@ class TrendyolStockService(TrendyolBaseService):
                 quantity = item.get("quantity")
                 if barcode is None or quantity is None:
                     continue
-                product = self.env["product.product"].search([("barcode", "=", barcode)], limit=1)
+                product = self.env["product.product"].search([("trendyol_barcode", "=", barcode)], limit=1)
+                if not product:
+                    product = self.env["product.product"].search([("barcode", "=", barcode)], limit=1)
                 if not product:
                     continue
 

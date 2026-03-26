@@ -14,6 +14,18 @@
                     invisible="not active"
                 />
             </xpath>
+            <xpath expr="//field[@name='barcode']" position="after">
+                <separator string="Trendyol Alanlari" colspan="2"/>
+                <field name="trendyol_sku" readonly="product_variant_count &gt; 1" placeholder="Trendyol stok kodu"/>
+                <field name="trendyol_barcode" readonly="product_variant_count &gt; 1" placeholder="Trendyol barkod"/>
+                <field name="trendyol_title" readonly="product_variant_count &gt; 1"/>
+                <field name="trendyol_sale_price" readonly="product_variant_count &gt; 1"/>
+                <field name="trendyol_list_price" readonly="product_variant_count &gt; 1"/>
+                <field name="trendyol_vat_rate" readonly="product_variant_count &gt; 1"/>
+                <field name="trendyol_currency_type" readonly="product_variant_count &gt; 1" placeholder="Orn: TRY"/>
+                <field name="trendyol_use_manual_quantity" readonly="product_variant_count &gt; 1"/>
+                <field name="trendyol_manual_quantity" readonly="product_variant_count &gt; 1" invisible="not trendyol_use_manual_quantity"/>
+            </xpath>
         </field>
     </record>
 
@@ -30,6 +42,18 @@
                     class="btn-secondary"
                     invisible="not active"
                 />
+            </xpath>
+            <xpath expr="//field[@name='barcode']" position="after">
+                <separator string="Trendyol Alanlari" colspan="2"/>
+                <field name="trendyol_sku" placeholder="Trendyol stok kodu"/>
+                <field name="trendyol_barcode" placeholder="Trendyol barkod"/>
+                <field name="trendyol_title"/>
+                <field name="trendyol_sale_price"/>
+                <field name="trendyol_list_price"/>
+                <field name="trendyol_vat_rate"/>
+                <field name="trendyol_currency_type" placeholder="Orn: TRY"/>
+                <field name="trendyol_use_manual_quantity"/>
+                <field name="trendyol_manual_quantity" invisible="not trendyol_use_manual_quantity"/>
             </xpath>
         </field>
     </record>

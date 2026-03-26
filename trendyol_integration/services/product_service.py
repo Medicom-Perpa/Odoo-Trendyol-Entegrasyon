@@ -7,23 +7,35 @@ class TrendyolProductService(TrendyolBaseService):
     def _products_for_sync(self):
         return self.env["product.product"].search([
             ("sale_ok", "=", True),
-            ("default_code", "!=", False),
-            ("barcode", "!=", False),
             ("active", "=", True),
+            "|",
+            ("default_code", "!=", False),
+            ("trendyol_sku", "!=", False),
+            "|",
+            ("barcode", "!=", False),
+            ("trendyol_barcode", "!=", False),
         ])
 
     def _build_item(self, product):
-        price = product.lst_price or product.list_price or 0.0
+        sku = product.trendyol_sku or product.default_code
+        barcode = product.trendyol_barcode or product.barcode
+        title = product.trendyol_title or product.display_name
+        sale_price = product.trendyol_sale_price or product.lst_price or product.list_price or 0.0
+        list_price = product.trendyol_list_price or sale_price
+        vat_rate = product.trendyol_vat_rate or 20
+        currency = (product.trendyol_currency_type or "TRY").upper()
+        quantity = product.trendyol_manual_quantity if product.trendyol_use_manual_quantity else product.qty_available
+
         return {
-            "barcode": product.barcode,
-            "title": product.display_name[:100],
-            "productMainId": product.default_code,
-            "stockCode": product.default_code,
-            "quantity": max(0, int(product.qty_available)),
-            "salePrice": float(price),
-            "listPrice": float(price),
-            "vatRate": 20,
-            "currencyType": "TRY",
+            "barcode": barcode,
+            "title": title[:100],
+            "productMainId": sku,
+            "stockCode": sku,
+            "quantity": max(0, int(quantity)),
+            "salePrice": float(sale_price),
+            "listPrice": float(list_price),
+            "vatRate": int(vat_rate),
+            "currencyType": currency,
         }
 
     def sync_products(self, products=None):
