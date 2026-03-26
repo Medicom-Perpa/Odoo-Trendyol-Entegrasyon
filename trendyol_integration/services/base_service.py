@@ -18,7 +18,7 @@ class TrendyolBaseService:
     def _headers(self):
         return {
             "Content-Type": "application/json",
-            "User-Agent": f"{self.config['supplier_id']} - Odoo18Integration",
+            "User-Agent": f"{self.config['supplier_id']} - SelfIntegration",
         }
 
     def _url(self, endpoint):

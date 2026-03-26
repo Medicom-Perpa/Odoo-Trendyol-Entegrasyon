@@ -3,21 +3,20 @@ from .base_service import TrendyolBaseService
 
 class TrendyolStockService(TrendyolBaseService):
     def _products_with_barcode(self):
-        return self.env["product.product"].search([
-            ("active", "=", True),
-            "|",
-            ("barcode", "!=", False),
-            ("trendyol_barcode", "!=", False),
-            "|",
-            ("default_code", "!=", False),
-            ("trendyol_sku", "!=", False),
-        ])
+        return self.env["product.product"].search(
+            [
+                ("active", "=", True),
+                "|",
+                ("barcode", "!=", False),
+                ("trendyol_barcode", "!=", False),
+            ]
+        )
 
     def _build_price_inventory_item(self, product):
         barcode = product.trendyol_barcode or product.barcode
-        sale_price = product.trendyol_sale_price or product.lst_price or product.list_price or 0.0
-        list_price = product.trendyol_list_price or sale_price
-        quantity = product.trendyol_manual_quantity if product.trendyol_use_manual_quantity else product.qty_available
+        sale_price = product.lst_price or product.list_price or 0.0
+        list_price = sale_price
+        quantity = product.qty_available
         return {
             "barcode": barcode,
             "quantity": max(0, int(quantity)),
