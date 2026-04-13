@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_trendyol_integration_barcode" model="ir.sequence">
+        <field name="name">Trendyol Integration Barcode</field>
+        <field name="code">trendyol.integration.barcode</field>
+        <field name="prefix">869</field>
+        <field name="padding">10</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

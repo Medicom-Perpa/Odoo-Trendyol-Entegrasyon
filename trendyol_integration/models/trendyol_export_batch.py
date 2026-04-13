@@ -48,9 +48,7 @@ class TrendyolExportBatch(models.Model):
             if not barcodes:
                 continue
             products = self.env["product.product"].search([
-                "|",
                 ("barcode", "in", barcodes),
-                ("product_tmpl_id.trendyol_barcode", "in", barcodes),
             ])
             if products:
                 products.mapped("product_tmpl_id").write({"trendyol_last_sync": now})

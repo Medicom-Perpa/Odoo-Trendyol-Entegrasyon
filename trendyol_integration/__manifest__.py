@@ -11,6 +11,7 @@
         "views/product_views.xml",
         "views/trendyol_sync_log_views.xml",
         "views/trendyol_export_batch_views.xml",
+        "data/barcode_sequence.xml",
         "data/cron_jobs.xml",
     ],
     "application": False,

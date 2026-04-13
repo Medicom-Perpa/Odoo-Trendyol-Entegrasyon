@@ -6,14 +6,12 @@ class TrendyolStockService(TrendyolBaseService):
         return self.env["product.product"].search(
             [
                 ("active", "=", True),
-                "|",
                 ("barcode", "!=", False),
-                ("product_tmpl_id.trendyol_barcode", "!=", False),
             ]
         )
 
     def _build_price_inventory_item(self, product):
-        barcode = product.product_tmpl_id.trendyol_barcode or product.barcode
+        barcode = product.barcode
         sale_price = product.lst_price or product.list_price or 0.0
         list_price = sale_price
         quantity = product.qty_available
@@ -61,9 +59,7 @@ class TrendyolStockService(TrendyolBaseService):
                 quantity = item.get("quantity")
                 if barcode is None or quantity is None:
                     continue
-                product = self.env["product.product"].search([("product_tmpl_id.trendyol_barcode", "=", barcode)], limit=1)
-                if not product:
-                    product = self.env["product.product"].search([("barcode", "=", barcode)], limit=1)
+                product = self.env["product.product"].search([("barcode", "=", barcode)], limit=1)
                 if not product:
                     continue
 
