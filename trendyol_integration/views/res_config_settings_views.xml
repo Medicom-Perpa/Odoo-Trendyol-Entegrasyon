@@ -22,6 +22,9 @@
                     <setting id="trendyol_order_base_url_setting" string="Order Base URL">
                         <field name="trendyol_order_base_url"/>
                     </setting>
+                    <setting id="trendyol_batch_base_url_setting" string="Batch Base URL">
+                        <field name="trendyol_batch_base_url"/>
+                    </setting>
                     <setting id="trendyol_order_lookback_setting" string="Order Pull Lookback (Hours)">
                         <field name="trendyol_order_lookback_hours"/>
                     </setting>

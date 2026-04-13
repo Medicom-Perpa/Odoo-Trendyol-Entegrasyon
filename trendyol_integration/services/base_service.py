@@ -29,8 +29,17 @@ class TrendyolBaseService:
         base_url = self.config["order_base_url"].rstrip("/") + "/"
         return urljoin(base_url, endpoint.lstrip("/"))
 
-    def _request(self, method, endpoint, payload=None, params=None, retries=3, use_order_base=False):
-        url = self._order_url(endpoint) if use_order_base else self._url(endpoint)
+    def _batch_url(self, endpoint):
+        base_url = self.config.get("batch_base_url", "https://apigw.trendyol.com/integration/ecgw/v1/").rstrip("/") + "/"
+        return urljoin(base_url, endpoint.lstrip("/"))
+
+    def _request(self, method, endpoint, payload=None, params=None, retries=3, use_order_base=False, use_batch_base=False):
+        if use_batch_base:
+            url = self._batch_url(endpoint)
+        elif use_order_base:
+            url = self._order_url(endpoint)
+        else:
+            url = self._url(endpoint)
         auth = (self.config["api_key"], self.config["api_secret"])
 
         for attempt in range(retries):
@@ -102,3 +111,29 @@ class TrendyolBaseService:
     @staticmethod
     def _to_json(data):
         return json.dumps(data, ensure_ascii=True)
+
+    @staticmethod
+    def _extract_batch_id(response):
+        if not isinstance(response, dict):
+            return None
+        for key in ("batchRequestId", "batchId", "id"):
+            value = response.get(key)
+            if value:
+                return str(value)
+        return None
+
+    def _create_export_batch(self, batch_type, request_payload, response_payload):
+        if "trendyol.export.batch" not in self.env:
+            return
+        batch_id = self._extract_batch_id(response_payload)
+        if not batch_id:
+            return
+        self.env["trendyol.export.batch"].sudo().create(
+            [{
+                "name": batch_id,
+                "state": "sent",
+                "batch_type": batch_type,
+                "request_payload": self._to_json(request_payload),
+                "response_payload": self._to_json(response_payload),
+            }]
+        )

@@ -22,6 +22,11 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="trendyol_integration.order_base_url",
         default="https://apigw.trendyol.com/integration/order/",
     )
+    trendyol_batch_base_url = fields.Char(
+        string="Trendyol Batch Base URL",
+        config_parameter="trendyol_integration.batch_base_url",
+        default="https://apigw.trendyol.com/integration/ecgw/v1/",
+    )
     trendyol_order_lookback_hours = fields.Integer(
         string="Order Pull Lookback (Hours)",
         config_parameter="trendyol_integration.order_lookback_hours",

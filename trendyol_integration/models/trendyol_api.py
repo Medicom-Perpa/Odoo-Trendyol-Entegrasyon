@@ -27,6 +27,7 @@ class TrendyolAPI(models.Model):
             "supplier_id": get_param("trendyol_integration.supplier_id"),
             "base_url": get_param("trendyol_integration.base_url") or "https://api.trendyol.com/sapigw/",
             "order_base_url": get_param("trendyol_integration.order_base_url") or "https://apigw.trendyol.com/integration/order/",
+            "batch_base_url": get_param("trendyol_integration.batch_base_url") or "https://apigw.trendyol.com/integration/ecgw/v1/",
         }
         if not values["api_key"] or not values["api_secret"] or not values["supplier_id"]:
             raise UserError("Trendyol config is missing. Set API Key, API Secret and Supplier ID in Settings.")
@@ -189,6 +190,16 @@ class TrendyolAPI(models.Model):
     @api.model
     def api_get_cargo_providers(self):
         return self._service()._request("GET", "shipment-providers")
+
+    @api.model
+    def api_check_batch_status(self, batch_id):
+        supplier_id = self._get_required_config()["supplier_id"]
+        return self._service()._request(
+            "GET",
+            f"{supplier_id}/check-status",
+            params={"batchId": batch_id},
+            use_batch_base=True,
+        )
 
     @api.model
     def action_sync_products(self):

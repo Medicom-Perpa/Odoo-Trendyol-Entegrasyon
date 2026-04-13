@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_trendyol_sync_log_user,trendyol.sync.log user,model_trendyol_sync_log,base.group_system,1,1,1,1
 access_trendyol_api_user,trendyol.api user,model_trendyol_api,base.group_system,1,1,1,1
+access_trendyol_export_batch_user,trendyol.export.batch user,model_trendyol_export_batch,base.group_system,1,1,1,1

@@ -15,8 +15,23 @@
                 />
             </xpath>
             <xpath expr="//field[@name='barcode']" position="after">
-                <separator string="Trendyol Alanlari" colspan="2"/>
+                <separator string="Trendyol Entegrasyon" colspan="2"/>
                 <field name="trendyol_barcode" placeholder="Trendyol barkod"/>
+                <field name="trendyol_category_id" placeholder="Orn: 411"/>
+                <field name="trendyol_brand_id" placeholder="Orn: 1791"/>
+                <field name="trendyol_model_code"/>
+                <field name="trendyol_dimensional_weight"/>
+                <field name="trendyol_currency_type" placeholder="Orn: TRY"/>
+                <field name="trendyol_vat_rate"/>
+                <field name="trendyol_description" placeholder="Bos birakilirsa Odoo aciklamasi kullanilir."/>
+                <field
+                    name="trendyol_images_json"
+                    placeholder='Orn: [{"url":"https://.../1.jpg"},{"url":"https://.../2.jpg"}]'
+                />
+                <field
+                    name="trendyol_attributes_json"
+                    placeholder='Orn: [{"attributeId":47,"attributeValueId":2717}]'
+                />
             </xpath>
         </field>
     </record>
@@ -36,8 +51,23 @@
                 />
             </xpath>
             <xpath expr="//field[@name='barcode']" position="after">
-                <separator string="Trendyol Alanlari" colspan="2"/>
+                <separator string="Trendyol Entegrasyon" colspan="2"/>
                 <field name="trendyol_barcode" placeholder="Trendyol barkod"/>
+                <field name="trendyol_category_id" placeholder="Orn: 411"/>
+                <field name="trendyol_brand_id" placeholder="Orn: 1791"/>
+                <field name="trendyol_model_code"/>
+                <field name="trendyol_dimensional_weight"/>
+                <field name="trendyol_currency_type" placeholder="Orn: TRY"/>
+                <field name="trendyol_vat_rate"/>
+                <field name="trendyol_description" placeholder="Bos birakilirsa Odoo aciklamasi kullanilir."/>
+                <field
+                    name="trendyol_images_json"
+                    placeholder='Orn: [{"url":"https://.../1.jpg"},{"url":"https://.../2.jpg"}]'
+                />
+                <field
+                    name="trendyol_attributes_json"
+                    placeholder='Orn: [{"attributeId":47,"attributeValueId":2717}]'
+                />
             </xpath>
         </field>
     </record>
